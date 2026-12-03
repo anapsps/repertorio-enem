@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -47,9 +48,45 @@
         }
 
         /* ===== Estilos da página Filmes ===== */
+        .intro {
+            margin: 0 0 25px 0;
+            padding: 18px 22px;
+            background-color: #eef6fc;
+            border-left: 5px solid #5aade0;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        .intro h2 {
+            margin: 0 0 10px 0;
+            color: #0f3d63;
+        }
+
+        .intro p {
+            margin: 0 0 10px 0;
+        }
+
+        .intro p:last-child {
+            margin-bottom: 0;
+        }
+
+        body.alto-contraste .intro {
+            background-color: #000;
+            color: #fff;
+            border-left-color: #ff0;
+        }
+
+        body.alto-contraste .intro h2 {
+            color: #ff0;
+        }
+
+        /* Cards: imagem à esquerda e texto ao lado, alinhados à esquerda */
         .card {
-            display: flex;
-            align-items: center;
+            display: flex !important;
+            flex-direction: row !important;
+            justify-content: flex-start !important;
+            align-items: center !important;
+            text-align: left !important;
             gap: 20px;
             padding: 15px;
         }
@@ -61,28 +98,22 @@
             border-radius: 10px;
             box-shadow: 0 4px 10px rgba(15, 61, 99, 0.18);
             flex-shrink: 0;
-            margin: 0;
+            margin: 0 !important;
         }
 
         .card .conteudo {
             display: flex;
             flex-direction: column;
             justify-content: center;
+            align-items: flex-start !important;
+            text-align: left !important;
         }
 
-        /* Mantém a capa ao lado do texto em telas maiores */
-        @media (min-width: 600px) {
-            main .card {
-                flex-direction: row !important;
-                align-items: center !important;
-            }
-
-            main .card img {
-                width: 140px !important;
-                height: 210px !important;
-                align-self: auto !important;
-                margin: 0 !important;
-                flex-shrink: 0 !important;
+        /* Em telas pequenas, a imagem fica acima do texto, mas alinhada à esquerda */
+        @media (max-width: 600px) {
+            .card {
+                flex-direction: column !important;
+                align-items: flex-start !important;
             }
         }
 
@@ -148,7 +179,7 @@
             <li><a href="index.html">Início</a></li>
             <li><a href="temas.html">Temas</a></li>
             <li><a href="filmes.html" class="active">Filmes</a></li>
-            <li><a href="noticias.html">Notícias</a></li>
+            <li><a href="noticias.html">Textos de apoio</a></li>
             <li><a href="leis.html">Leis</a></li>
             <li><a href="livros.html">Livros</a></li>
             <li><a href="sobre.html">Sobre</a></li>
@@ -156,6 +187,22 @@
     </aside>
 
     <main>
+        <!-- Texto introdutório -->
+        <section class="intro">
+            <h2>Filmes para o seu repertório</h2>
+            <p>
+                O cinema é uma excelente fonte de repertório sociocultural para a redação do Enem,
+                porque transforma temas complexos em histórias fáceis de lembrar e de relacionar
+                com a sua argumentação. Nesta página você encontra filmes que dialogam com assuntos
+                frequentes da prova, como saúde mental, desigualdade social e individualismo, com
+                a síntese e o tema central de cada um.
+            </p>
+            <p>
+                Use a barra de pesquisa para filtrar os filmes por tema ou palavra-chave e confira
+                onde cada um está disponível para assistir.
+            </p>
+        </section>
+
         <section class="search-section">
             <input type="text" id="searchInput" placeholder="Pesquisar por tema ou palavra-chave...">
             <button type="button" id="btnBuscar">Buscar</button>
@@ -168,7 +215,7 @@
             <div class="conteudo">
                 <h3>Divertida Mente</h3>
                 <p class="tema">Tema: Saúde mental, emoções e desenvolvimento psicológico.</p>
-                <p class="sinopse">Síntese: Com a mudança para uma nova cidade, as emoções de Riley, que tem apenas 11 anos de idade, ficam extremamente agitadas. Uma confusão na sala de controle de seu cérebro deixa a Alegria e a Tristeza de fora, afetando a vida de Riley radicalmente.</p>
+                <p class="sinopse">Síntese: Riley é uma garota divertida de 11 anos de idade, que deve enfrentar mudanças importantes em sua vida quando seus pais decidem deixar a sua cidade natal, no estado de Minnesota, para viver em San Francisco. Dentro do cérebro de Riley, convivem várias emoções diferentes, como a Alegria, o Medo, a Raiva, o Nojinho e a Tristeza. A líder deles é Alegria, que se esforça bastante para fazer com que a vida de Riley seja sempre feliz. Entretanto, uma confusão na sala de controle faz com que ela e Tristeza sejam expelidas para fora do local. Agora, elas precisam percorrer as várias ilhas existentes nos pensamentos de Riley para que possam retornar à sala de controle - e, enquanto isto não acontece, a vida da garota muda radicalmente. (AdoroCinema)</p>
                 <p class="disponivel">Disponível na Disney+</p>
             </div>
         </div>
@@ -179,7 +226,7 @@
             <div class="conteudo">
                 <h3>Que Horas Ela Volta?</h3>
                 <p class="tema">Tema: Desigualdade social e trabalho doméstico.</p>
-                <p class="sinopse">Síntese: Val deixa a filha, Jéssica, no interior de Pernambuco e passa os 13 anos seguintes trabalhando como babá do menino Fabinho em São Paulo. Ela consegue estabilidade financeira, mas convive com a culpa por não ter criado sua filha. Às vésperas do vestibular de Fabinho, Jéssica decide ir para São Paulo e fazer a prova também. Val recebe o apoio de seus patrões para receber a garota, mas a convivência com Jéssica é difícil. Dividida, ela precisa achar um novo modo de seguir sua vida.</p>
+                <p class="sinopse">Síntese: A pernambucana Val (Regina Casé) se mudou para São Paulo a fim de dar melhores condições de vida para sua filha Jéssica. Com muito receio, ela deixou a menina no interior de Pernambuco para ser babá de Fabinho, morando integralmente na casa de seus patrões. Treze anos depois, quando o menino (Michel Joelsas) vai prestar vestibular, Jéssica (Camila Márdila) lhe telefona, pedindo ajuda para ir à São Paulo, no intuito de prestar a mesma prova. Os chefes de Val recebem a menina de braços abertos, só que quando ela deixa de seguir certo protocolo, circulando livremente, como não deveria, a situação se complica. (AdoroCinema)</p>
                 <p class="disponivel">Disponível na Netflix, Youtube, Amazon Prime e GloboPlay</p>
             </div>
         </div>
@@ -190,7 +237,7 @@
             <div class="conteudo">
                 <h3>O Poço</h3>
                 <p class="tema">Tema: Desigualdade, individualismo e sociedade.</p>
-                <p class="sinopse">Síntese: Em uma prisão onde os detentos são alimentados por uma plataforma descendente, os que estão nos níveis mais altos comem mais do que precisam enquanto os dos andares mais baixos ficam com as migalhas. Até que um homem decide mudar o sistema.</p>
+                <p class="sinopse">Síntese: O Poço é um thriller psicológico que mergulha em um mundo distópico e claustrofóbico, onde a sobrevivência se transforma em uma luta brutal. Em uma prisão vertical, presos habitam andares desconhecidos, no qual não sabemos quantos deles existes, mas cada um confinado a um espaço limitado. A única fonte de alimento vem de uma plataforma que desce diariamente, trazendo um banquete para os que estão no alto, enquanto os prisioneiros dos andares inferiores lutam para sobreviver em meio à escassez e ao desespero. A cada mês, os detentos são transferidos para andares diferentes, aumentando o clima de tensão e incerteza. Com um enredo que explora a natureza humana, O Poço questiona os limites da solidariedade e da moralidade em um sistema cruel, onde a esperança é um luxo reservado apenas para os que estão no topo. Em meio a esta luta insana, a revolta se torna uma possibilidade, revelando as verdades sombrias da condição humana (AdoroCinema)</p>
                 <p class="disponivel">Disponível na Netflix</p>
             </div>
         </div>
@@ -222,7 +269,8 @@
         });
 
         btnContraste.addEventListener('click', function() {
-            const ativo = document.body.classList.toggle('alto-contraste');
+            document.body.classList.toggle('alto-contraste');
+            const ativo = document.body.classList.contains('alto-contraste');
             btnContraste.setAttribute('aria-pressed', ativo);
         });
     });
@@ -230,7 +278,7 @@
 
 <script src="script.js"></script>
 
-<!-- Script da Busca -->
+<!-- Script da Busca (por último, com nome próprio) -->
 <script>
     (function () {
         var campo = document.getElementById("searchInput");
