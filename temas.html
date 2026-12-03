@@ -47,6 +47,38 @@
         }
 
         /* ===== Estilos da página Temas ===== */
+        .intro {
+            margin: 0 0 25px 0;
+            padding: 18px 22px;
+            background-color: #eef6fc;
+            border-left: 5px solid #5aade0;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        .intro h2 {
+            margin: 0 0 10px 0;
+            color: #0f3d63;
+        }
+
+        .intro p {
+            margin: 0 0 10px 0;
+        }
+
+        .intro p:last-child {
+            margin-bottom: 0;
+        }
+
+        body.alto-contraste .intro {
+            background-color: #000;
+            color: #fff;
+            border-left-color: #ff0;
+        }
+
+        body.alto-contraste .intro h2 {
+            color: #ff0;
+        }
+
         .search-section {
             display: flex;
             align-items: center;
@@ -120,7 +152,7 @@
             <li><a href="index.html">Início</a></li>
             <li><a href="temas.html" class="active">Temas</a></li>
             <li><a href="filmes.html">Filmes</a></li>
-            <li><a href="noticias.html">Notícias</a></li>
+            <li><a href="noticias.html"> Textos de apoio</a></li>
             <li><a href="leis.html">Leis</a></li>
             <li><a href="livros.html">Livros</a></li>
             <li><a href="sobre.html">Sobre</a></li>
@@ -128,6 +160,23 @@
     </aside>
 
     <main>
+        <!-- Texto introdutório -->
+        <section class="intro">
+            <h2>Temas para o seu repertório</h2>
+            <p>
+                Conhecer os temas que mais aparecem nas propostas de redação do Enem ajuda você a
+                se preparar com antecedência e a escolher boas referências para argumentar. Nesta
+                página você encontra assuntos atuais, como saúde mental, inteligência artificial,
+                redes sociais e questões ambientais, que costumam dialogar com os desafios da
+                sociedade brasileira.
+            </p>
+            <p>
+                Clique em um tema para ver notícias, filmes, leis e outros repertórios reunidos
+                sobre ele, ou use a barra de pesquisa para encontrar rapidamente o assunto que você
+                quer estudar.
+            </p>
+        </section>
+
         <section class="search-section">
             <input type="text" id="searchInput" placeholder="Pesquisar por tema ou palavra-chave...">
             <button type="button" id="btnBuscar">Buscar</button>
