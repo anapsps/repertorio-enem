@@ -47,45 +47,95 @@
         }
 
         /* ===== Estilos da página Livros ===== */
-        .card {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            padding: 15px;
+        .intro {
+            margin: 0 0 25px 0;
+            padding: 18px 22px;
+            background-color: #eef6fc;
+            border-left: 5px solid #5aade0;
+            border-radius: 10px;
+            line-height: 1.6;
         }
 
-        .card img {
+        .intro h2 {
+            margin: 0 0 10px 0;
+            color: #0f3d63;
+        }
+
+        .intro p {
+            margin: 0 0 10px 0;
+        }
+
+        .intro p:last-child {
+            margin-bottom: 0;
+        }
+
+        body.alto-contraste .intro {
+            background-color: #000;
+            color: #fff;
+            border-left-color: #ff0;
+        }
+
+        body.alto-contraste .intro h2 {
+            color: #ff0;
+        }
+
+        /* ===== Cards: imagem à esquerda, texto à direita (igual à página Filmes) ===== */
+        main .card {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            gap: 20px;
+            padding: 15px;
+            text-align: left;
+        }
+
+        main .card img {
             width: 140px;
             height: 210px;
             object-fit: cover;
             border-radius: 10px;
             box-shadow: 0 4px 10px rgba(15, 61, 99, 0.18);
             flex-shrink: 0;
-            margin: 0;
+            margin: 0 !important;
+            display: block;
         }
 
-        .card .conteudo {
+        main .card .conteudo {
             display: flex;
             flex-direction: column;
             justify-content: center;
+            flex: 1;
+            min-width: 0;
         }
 
-        /* Mantém a capa ao lado do texto em telas maiores */
-        @media (min-width: 600px) {
+        /* Tema em "pílula", igual à página de Filmes */
+        main .card .conteudo p:first-of-type {
+            display: inline-block;
+            align-self: flex-start;
+            margin: 6px 0 10px 0;
+            padding: 6px 12px;
+            background-color: #dbeaf7;
+            color: #0f3d63;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border-radius: 999px;
+        }
+
+        body.alto-contraste main .card .conteudo p:first-of-type {
+            background-color: #000;
+            color: #ff0;
+            border: 1px solid #ff0;
+        }
+
+        /* Em telas pequenas, a imagem volta para cima do texto */
+        @media (max-width: 600px) {
             main .card {
-                flex-direction: row !important;
-                align-items: center !important;
-            }
-
-            main .card img {
-                width: 140px !important;
-                height: 210px !important;
-                align-self: auto !important;
-                margin: 0 !important;
-                flex-shrink: 0 !important;
+                flex-direction: column !important;
+                align-items: flex-start !important;
             }
         }
 
+        /* ===== Busca ===== */
         .search-section {
             display: flex;
             align-items: center;
@@ -148,7 +198,7 @@
             <li><a href="index.html">Início</a></li>
             <li><a href="temas.html">Temas</a></li>
             <li><a href="filmes.html">Filmes</a></li>
-            <li><a href="noticias.html">Notícias</a></li>
+            <li><a href="noticias.html">Textos de apoio</a></li>
             <li><a href="leis.html">Leis</a></li>
             <li><a href="livros.html" class="active">Livros</a></li>
             <li><a href="sobre.html">Sobre</a></li>
@@ -156,6 +206,21 @@
     </aside>
 
     <main>
+        <!-- Texto introdutório -->
+        <section class="intro">
+            <h2>Livros para o seu repertório</h2>
+            <p>
+                Uma boa redação do Enem depende de repertório sociocultural, e a literatura é uma
+                das fontes mais ricas para isso. Nesta página você encontra obras que dialogam com
+                temas frequentes da prova, como controle social, desigualdade e pobreza, com um
+                resumo e o tema central de cada uma.
+            </p>
+            <p>
+                Use a barra de pesquisa para filtrar os livros por tema ou palavra-chave e escolha
+                referências que fortaleçam a argumentação do seu texto.
+            </p>
+        </section>
+
         <section class="search-section">
             <input type="text" id="searchInput" placeholder="Pesquisar por tema ou palavra-chave...">
             <button type="button" id="btnBuscar">Buscar</button>
@@ -168,7 +233,7 @@
             <div class="conteudo">
                 <h3>1984 - George Orwell</h3>
                 <p>Tema: Controle social e vigilância.</p>
-                <p>A história se passa em uma Londres sombria, capital da Oceânia, um dos três grandes superestados totalitários que dividem o mundo em um estado de guerra perpétua</p>
+                <p>Esta obra de ficção foi escrita em 1948 (daí o título, com uma inversão nos dois últimos algarismos) e narra um futuro permeado pelas consequências de eventos históricos ocorridos até a época de sua composição, nomeadamente a “Inquisição”, na Idade Média, e os totalitarismos do século XX: “os nazistas alemães e os comunistas russos”. Nesse tempo futuro, em que não só as ações, mas também, e principalmente, os pensamentos são vigiados, até a língua seria modificada no intuito de controlar as ideias. Caberiam, aí, a rebeldia e o amor? (Editora Paulus)</p>
             </div>
         </div>
 
@@ -178,7 +243,9 @@
             <div class="conteudo">
                 <h3>Quarto de Despejo - Carolina Maria de Jesus</h3>
                 <p>Tema: Desigualdade social.</p>
-                <p>Diário de uma Favelada é uma obra autobiográfica de Carolina Maria de Jesus, publicada em 1960, que relata o cotidiano de miséria, fome e luta pela sobrevivência na favela do Canindé, em São Paulo, entre 1955 e 1960.</p>
+                <p>Do diário da catadora de papel Carolina Maria de Jesus surgiu este autêntico exemplo de literatura-verdade, que relata o cotidiano triste e cruel da vida na favela. Com uma linguagem simples, mas contundente e original, a autora comove o leitor pelo realismo e pela sensibilidade na maneira de contar o que viu, viveu e sentiu durante os anos em que morou na comunidade do Canindé, em São Paulo, com seus três filhos.
+
+Ao ler este relato — verdadeiro best-seller no Brasil e no exterior —, você vai acompanhar o duro dia a dia de quem não tem amanhã. E vai perceber com tristeza que, mesmo tendo sido escrito na década de 1950, este livro jamais perdeu sua atualidade. (Editora Ática)</p>
             </div>
         </div>
 
@@ -188,7 +255,27 @@
             <div class="conteudo">
                 <h3>Vidas Secas - Graciliano Ramos</h3>
                 <p>Tema: Pobreza e seca.</p>
-                <p>A história acompanha a fuga e a sobrevivência de uma família miserável que tenta escapar da estiagem severa. Em um ciclo vicioso, a seca os força a migrar, depois a se fixarem temporariamente em uma fazenda abandonada (onde tentam viver e trabalhar), até que uma nova seca os obriga a recomeçar a jornada rumo à cidade.</p>
+                <p>Lançado originalmente em 1938, Vidas secas retrata a vida miserável de uma família de retirantes sertanejos obrigada a se deslocar de tempos em tempos para áreas menos castigadas pela seca. O pai, Fabiano, caminha pela paisagem árida da caatinga do Nordeste brasileiro com a sua mulher, Sinha Vitória, e os dois filhos, que não têm nome, sendo chamados apenas de “filho mais velho” e “filho mais novo”. São também acompanhados pela cachorrinha da família, Baleia, cujo nome é irônico, pois a falta de comida a fez muito magra. (Editora Record)</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="img13.png" alt="Capa do livro Capitães da Areia">
+
+            <div class="conteudo">
+                <h3>Capitães da Areia - Jorge Amado</h3>
+                <p>Tema: Abandono infantil.</p>
+                <p>Capitães da Areia, a história crua e comovente de meninos pobres que moram num trapiche abandonado em Salvador, é talvez o romance mais influente de Jorge Amado. Clássico absoluto dos livros sobre a infância abandonada, assombrou e encantou várias gerações de leitores e permanece hoje tão atual quanto na época em que foi escrito. (Companhia das Letras)</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="img14.png" alt="Capa do livro Grande sertão: veredas">
+
+            <div class="conteudo">
+                <h3>Grande sertão: veredas - João Guimarães Rosa</h3>
+                <p>Tema: Desigualdade social.</p>
+                <p>Uma das obras fundamentais da literatura brasileira, em nova edição. Publicado originalmente em 1956, Grande sertão: veredas, de João Guimarães Rosa, revolucionou o cânone brasileiro e segue despertando o interesse de renovadas gerações de leitores. Ao atribuir ao sertão mineiro sua dimensão universal, a obra é um mergulho profundo na alma humana, capaz de retratar o amor, o sofrimento, a força, a violência e a alegria. Esta nova edição conta com novo estabelecimento de texto, cronologia ilustrada, indicações de leituras e célebres textos publicados sobre o romance, incluindo um breve recorte da correspondência entre Clarice Lispector e Fernando Sabino e escritos de Roberto Schwarz, Walnice Nogueira Galvão, Benedito Nunes, Davi Arrigucci Jr. e Silviano Santiago. Dispostos cronologicamente, os ensaios procuram dar a ver, ao menos em parte, como se constituiu essa trama de leituras. A capa do volume é reprodução da adaptação em bordado do avesso do Manto da apresentação, do artista Arthur Bispo do Rosário, com nomes dos personagens de Grande sertão: veredas. O projeto gráfico conta ainda com desenhos originais de Poty Lazzarotto, que ilustrou as primeiras edições do livro. A edição limitada com tira de tecido esgotou. Os exemplares de Grande Sertão: veredas acompanham uma cinta vermelha de papel. A imagem do bordado na capa pode ter pequenas variações. (Companhia das Letras)</p>
             </div>
         </div>
     </main>
@@ -219,7 +306,8 @@
         });
 
         btnContraste.addEventListener('click', function() {
-            const ativo = document.body.classList.toggle('alto-contraste');
+            document.body.classList.toggle('alto-contraste');
+            const ativo = document.body.classList.contains('alto-contraste');
             btnContraste.setAttribute('aria-pressed', ativo);
         });
     });
