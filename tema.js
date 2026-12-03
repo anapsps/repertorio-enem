@@ -13,7 +13,7 @@
 
     var categorias = {
         filmes: 'Filmes',
-        noticias: 'Notícias',
+        noticias: 'Textos de apoio',
         leis: 'Leis',
         livros: 'Livros',
         dados: 'Dados',
