@@ -47,6 +47,38 @@
         }
 
         /* ===== Estilos da página Notícias ===== */
+        .intro {
+            margin: 0 0 25px 0;
+            padding: 18px 22px;
+            background-color: #eef6fc;
+            border-left: 5px solid #5aade0;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        .intro h2 {
+            margin: 0 0 10px 0;
+            color: #0f3d63;
+        }
+
+        .intro p {
+            margin: 0 0 10px 0;
+        }
+
+        .intro p:last-child {
+            margin-bottom: 0;
+        }
+
+        body.alto-contraste .intro {
+            background-color: #000;
+            color: #fff;
+            border-left-color: #ff0;
+        }
+
+        body.alto-contraste .intro h2 {
+            color: #ff0;
+        }
+
         .search-section {
             display: flex;
             align-items: center;
@@ -104,7 +136,7 @@
 <body>
 
 <header>
-    <h1>Repertório Enem - Notícias</h1>
+    <h1>Repertório Enem - Textos de apoio</h1>
 
     <!-- Barra de Acessibilidade -->
     <div class="acessibilidade">
@@ -120,7 +152,7 @@
             <li><a href="index.html">Início</a></li>
             <li><a href="temas.html">Temas</a></li>
             <li><a href="filmes.html">Filmes</a></li>
-            <li><a href="noticias.html" class="active">Notícias</a></li>
+            <li><a href="noticias.html" class="active">Textos de apoio</a></li>
             <li><a href="leis.html">Leis</a></li>
             <li><a href="livros.html">Livros</a></li>
             <li><a href="sobre.html">Sobre</a></li>
@@ -128,11 +160,26 @@
     </aside>
 
     <main>
+        <!-- Texto introdutório -->
+        <section class="intro">
+            <h2>Textos de apoio para o seu repertório</h2>
+            <p>
+                Textos de apoio de fontes confiáveis ajudam a mostrar, na redação do Enem, que você
+                acompanha os debates atuais e sabe usar dados e fatos recentes para sustentar seus
+                argumentos. Nesta página você encontra textos de apoio sobre temas frequentes da prova,
+                como saúde mental, inteligência artificial e questões climáticas.
+            </p>
+            <p>
+                Use a barra de pesquisa para filtrar os textos de apoio por tema ou palavra-chave e leia o
+                texto completa no site de origem antes de citá-la no seu texto.
+            </p>
+        </section>
+
         <section class="search-section">
             <input type="text" id="searchInput" placeholder="Pesquisar por tema ou palavra-chave...">
             <button type="button" id="btnBuscar">Buscar</button>
         </section>
-        <p id="status-busca">Digite para filtrar as notícias.</p>
+        <p id="status-busca">Digite para filtrar os textos de apoio.</p>
 
         <div class="card">
             <h3>Crise de saúde mental: Brasil tem maior número de afastamentos</h3>
