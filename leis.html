@@ -47,9 +47,45 @@
         }
 
         /* ===== Estilos da página Leis ===== */
+        .intro {
+            margin: 0 0 25px 0;
+            padding: 18px 22px;
+            background-color: #eef6fc;
+            border-left: 5px solid #5aade0;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        .intro h2 {
+            margin: 0 0 10px 0;
+            color: #0f3d63;
+        }
+
+        .intro p {
+            margin: 0 0 10px 0;
+        }
+
+        .intro p:last-child {
+            margin-bottom: 0;
+        }
+
+        body.alto-contraste .intro {
+            background-color: #000;
+            color: #fff;
+            border-left-color: #ff0;
+        }
+
+        body.alto-contraste .intro h2 {
+            color: #ff0;
+        }
+
+        /* Cards: imagem à esquerda e texto ao lado, alinhados à esquerda */
         .card {
-            display: flex;
-            align-items: center;
+            display: flex !important;
+            flex-direction: row !important;
+            justify-content: flex-start !important;
+            align-items: center !important;
+            text-align: left !important;
             gap: 20px;
             padding: 15px;
         }
@@ -61,28 +97,22 @@
             border-radius: 10px;
             box-shadow: 0 4px 10px rgba(15, 61, 99, 0.18);
             flex-shrink: 0;
-            margin: 0;
+            margin: 0 !important;
         }
 
         .card .conteudo {
             display: flex;
             flex-direction: column;
             justify-content: center;
+            align-items: flex-start !important;
+            text-align: left !important;
         }
 
-        /* Mantém a capa ao lado do texto em telas maiores */
-        @media (min-width: 600px) {
-            main .card {
-                flex-direction: row !important;
-                align-items: center !important;
-            }
-
-            main .card img {
-                width: 140px !important;
-                height: 210px !important;
-                align-self: auto !important;
-                margin: 0 !important;
-                flex-shrink: 0 !important;
+        /* Em telas pequenas, a imagem fica acima do texto, mas alinhada à esquerda */
+        @media (max-width: 600px) {
+            .card {
+                flex-direction: column !important;
+                align-items: flex-start !important;
             }
         }
 
@@ -148,7 +178,7 @@
             <li><a href="index.html">Início</a></li>
             <li><a href="temas.html">Temas</a></li>
             <li><a href="filmes.html">Filmes</a></li>
-            <li><a href="noticias.html">Notícias</a></li>
+            <li><a href="noticias.html">Textos de apoio</a></li>
             <li><a href="leis.html" class="active">Leis</a></li>
             <li><a href="livros.html">Livros</a></li>
             <li><a href="sobre.html">Sobre</a></li>
@@ -156,6 +186,23 @@
     </aside>
 
     <main>
+        <!-- Texto introdutório -->
+        <section class="intro">
+            <h2>Leis para o seu repertório</h2>
+            <p>
+                A legislação brasileira é um repertório legitimado muito valorizado na redação do
+                Enem, pois mostra que você conhece os direitos garantidos e os mecanismos que o
+                Estado já possui para enfrentar problemas sociais. Nesta página você encontra leis
+                que dialogam com temas frequentes da prova, como violência contra a mulher, direitos
+                da criança e do adolescente e inclusão de pessoas com deficiência.
+            </p>
+            <p>
+                Use a barra de pesquisa para filtrar as leis por tema ou palavra-chave e acesse o
+                texto completo no site oficial do Planalto para citar a legislação com segurança
+                na sua argumentação.
+            </p>
+        </section>
+
         <section class="search-section">
             <input type="text" id="searchInput" placeholder="Pesquisar por tema ou palavra-chave...">
             <button type="button" id="btnBuscar">Buscar</button>
@@ -191,6 +238,36 @@
                 <a class="link-noticia" href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm" target="_blank" rel="noopener noreferrer">Ler lei completa →</a>
             </div>
         </div>
+        
+        <div class="card">
+            <img src="img10.png" alt="Imagem ilustrativa da Constituição Federal de 1988"/>
+
+            <div class="conteudo">
+                <h3>Constituição Federal de 1988</h3>
+                <p class="fonte">A Constituição Federal de 1988 é a principal lei do Brasil, responsável por estabelecer os direitos e deveres dos cidadãos, organizar o funcionamento do Estado e definir os princípios que orientam a sociedade brasileira.</p>
+                <a class="link-noticia" href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" rel="noopener noreferrer">Ler lei completa →</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <img src="img11.png" alt="Imagem ilustrativa da Constituição Federal de 1988"/>
+
+            <div class="conteudo">
+                <h3>Estatuto da Pessoa Idosa</h3>
+                <p class="fonte">Tema: Envelhecimento populacional</p>
+                <a class="link-noticia" href="https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741.htm" target="_blank" rel="noopener noreferrer">Ler lei completa →</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <img src="img12.png" alt="Imagem ilustrativa da Constituição Federal de 1988"/>
+
+            <div class="conteudo">
+                <h3>Estatuto da Igualdade Racial</h3>
+                <p class="fonte">Tema: Racismo</p>
+                <a class="link-noticia" href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12288.htm" target="_blank" rel="noopener noreferrer">Ler lei completa →</a>
+            </div>
+        </div>
     </main>
 </div>
 
@@ -219,7 +296,8 @@
         });
 
         btnContraste.addEventListener('click', function() {
-            const ativo = document.body.classList.toggle('alto-contraste');
+            document.body.classList.toggle('alto-contraste');
+            const ativo = document.body.classList.contains('alto-contraste');
             btnContraste.setAttribute('aria-pressed', ativo);
         });
     });
