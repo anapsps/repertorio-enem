@@ -1,4 +1,3 @@
-
 (function () {
   var FONTE_MIN = 80, FONTE_MAX = 150, FONTE_PASSO = 10;
 
